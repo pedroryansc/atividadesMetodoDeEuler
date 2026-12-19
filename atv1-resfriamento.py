@@ -92,6 +92,29 @@ for i in range(len(h)):
     print(f"Erro máximo para a solução (h = {h[i]}) = {erroMaximo}\n")
 
 # --------------------------------------
+# Estimativa de t quando T(t) = 30
+# --------------------------------------
+
+tempAlvo = 30
+
+# Verificando quais são os dois pontos cuja temperatura mais se aproxima de 30
+for n in range(len(temperaturaExata)):
+    if temperaturaExata[n] < 30:  
+        tempo1 = tempo[2][n - 1]
+        temperatura1 = temperaturaExata[n - 1]
+        tempo2 = tempo[2][n]
+        temperatura2 = temperaturaExata[n]
+
+        print(f"tempo1 = {tempo1:.3f}; y1 = {temperatura1:.4f}; tempo2 = {tempo2:.3f}; temperatura2 = {temperatura2:.4f}")
+
+        # Usando interpolação linear para encontrar o valor de t quando y = 30
+        interpolacaoLinear = tempo1 + ((tempAlvo - temperatura1) / (temperatura2 - temperatura1)) * (tempo2 - tempo1)
+
+        print(f"Valor de t quando a temperatura atinge 30°C -> t = {interpolacaoLinear} min")
+
+        break
+
+# --------------------------------------
 # Plotagem do gráfico
 # --------------------------------------
 
