@@ -45,12 +45,7 @@ for i in range(len(h)):
         if h[i] == 1:
             print(f"{tempo[i][n + 1]:.1f} | {temperaturas[i][n + 1]:.4f}\n")
 
-    if h[i] == 1:
-        plt.plot(tempo[i], temperaturas[i], label="h = 1", color="red")
-    elif h[i] == 0.5:
-        plt.plot(tempo[i], temperaturas[i], label="h = 0.5", color="green")
-    elif h[i] == 0.1:
-        plt.plot(tempo[i], temperaturas[i], label="h = 0.1", color="blue")
+    plt.plot(tempo[i], temperaturas[i], label=f"h = {h[i]}")
 
     print("--------------------------------------\n")
 
@@ -69,7 +64,7 @@ for n in range(len(tempo[2])):
 
     print(f"{tempo[2][n]:.1f} | {temperaturaExata[n]:.3f}\n")
 
-plt.plot(tempo[2], temperaturaExata, label="Solução analítica", color="orange")
+plt.plot(tempo[2], temperaturaExata, label="Solução analítica")
 
 # --------------------------------------
 # Cálculo do Erro Absoluto Máximo de cada solução numérica
@@ -121,7 +116,7 @@ for n in range(len(temperaturaExata)):
 plt.title("Solução analítica e Aproximações com o Método de Euler")
 plt.xlabel("Tempo (min)")
 plt.ylabel("Temperatura (°C)")
-plt.grid()
+plt.grid(True)
 plt.legend()
 
 plt.show()

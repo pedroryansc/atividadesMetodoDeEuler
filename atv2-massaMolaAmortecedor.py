@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 # Passos usados nas soluções
 h = [0.5, 0.1, 0.01]
 
-fimIntervalo = 8
+fimIntervalo = 6
 
 # Vetores com os valores do ponto inicial
 tempo = [[0], [0], [0]]
@@ -46,15 +46,8 @@ for i in range(len(h)):
         if h[i] == 0.5:
             print(f"{tempo[i][n + 1]:.2f} | Posição = {posicao[i][n + 1]:.4f} | Velocidade = {velocidade[i][n + 1]:.4f}\n")
 
-    if h[i] == 0.5:
-        cor = "red"
-    elif h[i] == 0.1:
-        cor = "green"
-    elif h[i] == 0.01:
-        cor = "blue"
-
-    ax1.plot(tempo[i], posicao[i], label=f"h = {h[i]}", color=cor)
-    ax2.plot(tempo[i], velocidade[i], label=f"h = {h[i]}", color=cor)
+    ax1.plot(tempo[i], posicao[i], label=f"h = {h[i]}")
+    ax2.plot(tempo[i], velocidade[i], label=f"h = {h[i]}")
 
 # --------------------------------------
 # Plotagem dos gráficos das soluções numéricas
@@ -86,5 +79,32 @@ plt.xlabel("Posição (m)")
 plt.ylabel("Velocidade (m/s)")
 plt.grid(True)
 plt.legend()
+
+plt.show()
+
+# --------------------------------------
+# Cálculo da Energia Mecânica do sistema e gráfico
+# --------------------------------------
+
+# Função da energia mecânica do sistema
+# E(t) = v(t)² + 2,5 * x(t)²
+
+# Ponto inicial: E(0) = 2,5
+
+energia = [[2.5], [2.5], [2.5]]
+
+for i in range(len(h)):
+    for n in range(len(tempo[i]) - 1):
+        valor = energia[i][n] + h[i] * ((velocidade[i][n] ** 2) + 2.5 * (posicao[i][n]))
+
+        energia[i].append(valor)
+
+    plt.plot(tempo[i], energia[i], label=f"h = {h[i]}")
+
+plt.title("Solução numérica de E(t) com método de Euler")
+plt.xlabel("Tempo")
+plt.ylabel("Energia (J)")
+plt.legend()
+plt.grid(True)
 
 plt.show()
